@@ -22,14 +22,14 @@ function WaveformChart({ times, samples, label }: { times: number[]; samples: nu
     backgroundColor: "transparent",
     grid: { top: 24, bottom: 32, left: 48, right: 12 },
     xAxis: { type: "category" as const, data: times.map(t => t.toFixed(3)), name: "Time (s)",
-      axisLabel: { color: "#aac5b8", fontSize: 10 }, nameTextStyle: { color: "#aac5b8", fontSize: 10 } },
+      axisLabel: { color: "var(--instrument-muted)", fontSize: 10 }, nameTextStyle: { color: "var(--instrument-muted)", fontSize: 10 } },
     yAxis: { type: "value" as const, name: "Amplitude",
-      axisLabel: { color: "#aac5b8", fontSize: 10 }, nameTextStyle: { color: "#aac5b8", fontSize: 10 },
-      splitLine: { lineStyle: { color: "#42665a" } } },
-    series: [{ type: "line" as const, data: samples, lineStyle: { color: "#9ae2b9", width: 1 },
+      axisLabel: { color: "var(--instrument-muted)", fontSize: 10 }, nameTextStyle: { color: "var(--instrument-muted)", fontSize: 10 },
+      splitLine: { lineStyle: { color: "var(--instrument-line)" } } },
+    series: [{ type: "line" as const, data: samples, lineStyle: { color: "var(--signal)", width: 1 },
       symbol: "none", sampling: "lttb" }],
-    tooltip: { trigger: "axis" as const, backgroundColor: "#133b31", borderColor: "#42665a",
-      textStyle: { color: "#eaf6ed", fontSize: 12 } },
+    tooltip: { trigger: "axis" as const, backgroundColor: "var(--instrument)", borderColor: "var(--instrument-line)",
+      textStyle: { color: "var(--instrument-ink)", fontSize: 12 } },
   };
   return (
     <div className="signal-instrument rounded-lg px-4 pb-2 pt-4">
@@ -44,14 +44,14 @@ function SpectrumChart({ freqs, mags, label }: { freqs: number[]; mags: number[]
     backgroundColor: "transparent",
     grid: { top: 24, bottom: 32, left: 56, right: 12 },
     xAxis: { type: "category" as const, data: freqs.map(f => f.toFixed(0)), name: "Frequency (Hz)",
-      axisLabel: { color: "#aac5b8", fontSize: 10 }, nameTextStyle: { color: "#aac5b8", fontSize: 10 } },
+      axisLabel: { color: "var(--instrument-muted)", fontSize: 10 }, nameTextStyle: { color: "var(--instrument-muted)", fontSize: 10 } },
     yAxis: { type: "value" as const, name: label.includes("PSD") ? "Power/Hz" : "Magnitude",
-      axisLabel: { color: "#aac5b8", fontSize: 10 }, nameTextStyle: { color: "#aac5b8", fontSize: 10 },
-      splitLine: { lineStyle: { color: "#42665a" } } },
+      axisLabel: { color: "var(--instrument-muted)", fontSize: 10 }, nameTextStyle: { color: "var(--instrument-muted)", fontSize: 10 },
+      splitLine: { lineStyle: { color: "var(--instrument-line)" } } },
     series: [{ type: "line" as const, data: mags, lineStyle: { color: "#ffcd87", width: 1.5 },
       symbol: "none", areaStyle: { color: "rgba(255,205,135,0.12)" } }],
-    tooltip: { trigger: "axis" as const, backgroundColor: "#133b31", borderColor: "#42665a",
-      textStyle: { color: "#eaf6ed", fontSize: 12 } },
+    tooltip: { trigger: "axis" as const, backgroundColor: "var(--instrument)", borderColor: "var(--instrument-line)",
+      textStyle: { color: "var(--instrument-ink)", fontSize: 12 } },
   };
   return (
     <div className="signal-instrument rounded-lg px-4 pb-2 pt-4">

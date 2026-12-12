@@ -409,7 +409,7 @@ export default function PipelineNetworkPage() {
                 }}
                 fitView
               >
-                <Background color="#42665a" gap={20} />
+                <Background color="var(--instrument-line)" gap={20} />
                 <Controls />
                 <MiniMap
                   nodeColor={(n) => {
@@ -418,9 +418,9 @@ export default function PipelineNetworkPage() {
                     if (s === "critical") return "#EF4444";
                     if (s === "high") return "#F97316";
                     if (s === "medium") return "#F59E0B";
-                    return "#9ae2b9";
+                    return "var(--signal)";
                   }}
-                  style={{ backgroundColor: "#133b31" }}
+                  style={{ backgroundColor: "var(--instrument)" }}
                 />
               </ReactFlow>
             </div>
