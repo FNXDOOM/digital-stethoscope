@@ -173,9 +173,6 @@ cd apps/web && npx tsc --noEmit && npm run build
 cd apps/web && npx playwright test --project=chromium
 ```
 
----
 
-## Security Notes
 
-- `.env`, `.env.local`, and `configs/.auth_credentials.json` are gitignored and must never be committed.
-- Protected endpoints (`POST /api/v1/recordings`, `POST /api/v1/incidents`, `PATCH /api/v1/incidents/{id}`, `POST /api/v1/alerts/{id}/acknowledge`, `GET /api/v1/notifications`) require a valid Bearer JWT issued via `/api/v1/auth/login`, `/api/v1/auth/register`, or Supabase Auth.
+
