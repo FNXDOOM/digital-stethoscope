@@ -1,0 +1,34 @@
+{
+  "name": "testbed_8khz",
+  "description": "Configuration for Experimental Testbed dataset (RAW PCM_32, 8000 Hz).",
+  "version": "1.0.0",
+  "note": "Publisher-confirmed: samplerate=8000, subtype=PCM_32, endian=LITTLE. Nyquist=4000 Hz.",
+
+  "preprocessing": {
+    "remove_dc": true,
+    "detrend_type": null,
+    "filter_type": "bandpass",
+    "bandpass_low_hz": 10,
+    "bandpass_high_hz": 3800,
+    "filter_order": 4,
+    "filter_mode": "offline",
+    "target_sr_hz": null,
+    "normalization_mode": "zscore",
+    "skip_invalid": false
+  },
+
+  "segmentation": {
+    "window_duration_s": 1.0,
+    "overlap_fraction": 0.5,
+    "window_function": "hann",
+    "drop_last_incomplete": true
+  },
+
+  "hardware": {
+    "confirmed_samplerate_hz": 8000,
+    "nyquist_hz": 4000,
+    "raw_subtype": "PCM_32",
+    "raw_endian": "LITTLE",
+    "note": "ADS1115 nominal max 860 SPS. Testbed uses 8000 Hz per publisher script."
+  }
+}

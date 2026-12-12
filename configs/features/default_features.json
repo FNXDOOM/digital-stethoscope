@@ -1,0 +1,36 @@
+{
+  "name": "default",
+  "description": "Default feature extraction configuration",
+  "version": "1.0.0",
+
+  "fft": {
+    "n_fft": null,
+    "window": "hann",
+    "note": "n_fft=null uses signal length. Window correction applied for amplitude."
+  },
+
+  "psd": {
+    "nperseg": 256,
+    "window": "hann",
+    "detrend": "constant",
+    "scaling": "density",
+    "note": "Welch method. Units: signal_units^2/Hz."
+  },
+
+  "wavelet": {
+    "family": "db4",
+    "level": null,
+    "mode": "periodization",
+    "note": "level=null auto-selects min(5, max_valid_level)."
+  },
+
+  "autocorrelation": {
+    "lags_seconds": [0.001, 0.005, 0.01, 0.05, 0.1],
+    "max_lag_fraction": 0.5
+  },
+
+  "band_energy": {
+    "bands": "relative_nyquist",
+    "note": "Four equal-width relative Nyquist bands. Boundaries adapt to sampling rate."
+  }
+}

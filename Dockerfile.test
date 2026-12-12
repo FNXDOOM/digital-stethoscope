@@ -1,0 +1,25 @@
+# Lightweight test image — verifies Python imports and config loading only
+# Full production image uses Dockerfile (multi-stage, includes ML dependencies)
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libsndfile1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    fastapi uvicorn pydantic pydantic-settings python-dotenv \
+    sqlalchemy alembic psycopg2-binary python-multipart \
+    "python-jose[cryptography]" "passlib[bcrypt]" \
+    supabase qdrant-client paho-mqtt prometheus-client httpx
+
+COPY services/ ./services/
+COPY database/ ./database/
+COPY ml/__init__.py ./ml/__init__.py
+COPY ml/signal_model.py ./ml/signal_model.py
+
+RUN addgroup --system ds2 && adduser --system --ingroup ds2 ds2
+USER ds2
+
+CMD ["python", "-c", "from services.core.config import get_settings; s=get_settings(); print('Config OK:', s.app_name, s.app_version)"]

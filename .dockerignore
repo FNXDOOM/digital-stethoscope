@@ -1,0 +1,39 @@
+# Credentials — NEVER in image
+.env
+.env.*
+!.env.example
+
+# Large raw datasets (license-restricted, not needed at runtime)
+datasets/raw/
+datasets/processed/
+datasets/features/
+datasets/splits/
+datasets/reports/
+
+# Node
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Dev tooling
+.vscode/
+.git/
+*.md
+!README.md
+test_*.wav
+test_*.json
+
+# CI
+.github/
+
+# Local results (large; not needed in image)
+results/dsp/all_features*.csv
+results/models/*.pt
+research/publication_evidence.zip
+research/iot_validation.zip

@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* Light theme */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 191 97% 52%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 210 40% 93%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 93%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 93%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 86%;
+    --input: 214 32% 86%;
+    --ring: 191 97% 52%;
+    --radius: 0.5rem;
+    --chart-1: 191 97% 52%;
+    --chart-2: 262 83% 65%;
+    --chart-3: 160 84% 39%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 0 84% 60%;
+  }
+
+  .dark {
+    /* Dark theme — primary product experience */
+    --background: 222 47% 7%;       /* #080D17 canvas */
+    --foreground: 213 31% 93%;      /* #F1F5F9 */
+    --card: 220 44% 11%;            /* #101827 */
+    --card-foreground: 213 31% 93%;
+    --popover: 220 44% 11%;
+    --popover-foreground: 213 31% 93%;
+    --primary: 191 97% 52%;         /* #22D3EE cyan */
+    --primary-foreground: 222 47% 7%;
+    --secondary: 217 41% 16%;       /* #172235 elevated */
+    --secondary-foreground: 213 31% 93%;
+    --muted: 215 25% 27%;           /* #243247 border */
+    --muted-foreground: 215 16% 57%; /* #64748B */
+    --accent: 262 83% 65%;          /* #8B5CF6 purple */
+    --accent-foreground: 213 31% 93%;
+    --destructive: 0 84% 60%;       /* #EF4444 */
+    --destructive-foreground: 213 31% 93%;
+    --border: 215 25% 27%;
+    --input: 217 41% 16%;
+    --ring: 191 97% 52%;
+    --chart-1: 191 97% 52%;
+    --chart-2: 262 83% 65%;
+    --chart-3: 160 84% 39%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 0 84% 60%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-muted-foreground; }
+
+/* Tabular numbers for data */
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

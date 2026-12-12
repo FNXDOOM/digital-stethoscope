@@ -1,0 +1,25 @@
+{
+  "name": "default",
+  "description": "Default preprocessing configuration for Digital Stethoscope 2.0",
+  "version": "1.0.0",
+  "note": "All cutoff frequencies validated against actual sampling rate at runtime.",
+
+  "preprocessing": {
+    "remove_dc": true,
+    "detrend_type": null,
+    "filter_type": "highpass",
+    "highpass_hz": 10,
+    "filter_order": 4,
+    "filter_mode": "offline",
+    "target_sr_hz": null,
+    "normalization_mode": "zscore",
+    "skip_invalid": false
+  },
+
+  "segmentation": {
+    "window_duration_s": 1.0,
+    "overlap_fraction": 0.5,
+    "window_function": "hann",
+    "drop_last_incomplete": true
+  }
+}

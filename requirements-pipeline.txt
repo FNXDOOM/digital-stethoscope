@@ -1,0 +1,31 @@
+# Digital Stethoscope 2.0 — Python Dataset Pipeline Dependencies
+# Tested on Python 3.11+
+
+# Audio I/O
+soundfile>=0.12.1
+librosa>=0.10.1
+
+# Numerical / signal processing
+numpy>=1.26.0
+scipy>=1.11.0
+
+# Data manipulation
+pandas>=2.1.0
+openpyxl>=3.1.2       # XLSX support for MEMS files
+
+# Serialization
+pyarrow>=14.0.0        # Parquet output
+pydantic>=2.5.0        # RecordingRecord model
+
+# ML / splitting
+scikit-learn>=1.3.0
+
+# CLI
+click>=8.1.7
+
+# Visualization (optional — for report figures)
+matplotlib>=3.8.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0

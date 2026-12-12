@@ -1,0 +1,125 @@
+# ── Credentials & secrets — NEVER commit ─────────────────────────────────────
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+!*.env.example
+apps/web/.env.local
+apps/web/.env.production
+configs/.auth_credentials.json
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# ── Raw dataset files — license restrictions, too large for git ───────────────
+datasets/raw/
+datasets/manifests/*.parquet
+datasets/processed/
+datasets/features/
+datasets/splits/
+datasets/reports/
+
+# Keep generated CSV/JSON artifacts (small, committed for reproducibility)
+!datasets/manifests/*.csv
+!datasets/manifests/*.json
+!datasets/manifests/*.md
+!datasets/manifests/*.tex
+
+# ── Large binary / model artifacts ───────────────────────────────────────────
+*.joblib
+*.pt
+*.pth
+*.pkl
+*.h5
+*.onnx
+results/models/
+results/dsp/
+
+# ── Large archives and data ───────────────────────────────────────────────────
+research/publication_evidence.zip
+research/manuscript_master.zip
+research/iot_validation.zip
+research/manuscript_support.zip
+*.zip
+*.tar.gz
+*.rar
+# Keep the historical evidence zip (read-only reference)
+!research/historical_evidence/*.zip
+
+# ── Large WAV/RAW audio files ─────────────────────────────────────────────────
+*.wav
+*.raw
+*.mp3
+*.mp4
+test_upload.wav
+test_pred.json
+
+# ── Node / Next.js ────────────────────────────────────────────────────────────
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/test-results/
+apps/web/tests/e2e/results/
+apps/web/tsconfig.tsbuildinfo
+
+# ── Research / Publication Artifacts (keep out of app repo) ───────────────────
+research/
+*_REPORT.md
+*_AUDIT.md
+*.tex
+*.bib
+FINAL_*
+HARDWARE_*
+REVIEWER_*
+PUBLICATION_*
+CLAIM_*
+DATASET_ELIGIBILITY_REPORT.csv
+DATASET_INTEGRITY_REPORT.json
+FIGURE_INDEX.csv
+FULL_MODEL_COMPARISON.csv
+GROUPED_CV_RESULTS.csv
+LIMITATIONS.md
+MANUSCRIPT_PACKAGE_STATUS.md
+MISSING_ARTIFACTS.md
+MODEL_METRICS_VERIFICATION.csv
+NOVELTY_AND_CONTRIBUTION_MATRIX.md
+PACKAGE_INDEX.csv
+PHYSICAL_VALIDATION_TEMPLATE.csv
+POWER_CONSUMPTION_ANALYSIS.md
+PYTEST_REPORT.json
+RELATED_WORK_COMPARISON.csv
+RELEASE_CHECKLIST.md
+RELEASE_MANIFEST.json
+REMAINING_*
+REPRODUCIBILITY*
+REPRODUCTION_GUIDE.md
+SAMPLING_RATE_*
+SUPERVISED_PHYSICAL_VALIDATION_PROTOCOL.md
+SYSTEMATIC_LITERATURE_COMPARISON.csv
+UNRESOLVED_REVIEWER_REQUIREMENTS.md
+VERIFIED_*
+design.md
+requirements.md
+tasks.md
+.kiro/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor ────────────────────────────────────────────────────────────────────
+.vscode/settings.json
+*.swp
+*.swo

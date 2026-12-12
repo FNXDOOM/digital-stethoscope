@@ -1,0 +1,44 @@
+{
+  "title": "DS2 System Overview",
+  "uid": "ds2-overview",
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "MQTT Connected",
+      "gridPos": {"x":0,"y":0,"w":4,"h":3},
+      "targets": [{"expr": "ds2_mqtt_connected", "legendFormat": "connected"}],
+      "options": {"colorMode": "background", "thresholds": {"steps": [{"color":"red","value":0},{"color":"green","value":1}]}}
+    },
+    {
+      "id": 2, "type": "stat", "title": "Active HTTP Requests",
+      "gridPos": {"x":4,"y":0,"w":4,"h":3},
+      "targets": [{"expr": "ds2_active_requests"}]
+    },
+    {
+      "id": 3, "type": "stat", "title": "MQTT Queue Depth",
+      "gridPos": {"x":8,"y":0,"w":4,"h":3},
+      "targets": [{"expr": "ds2_mqtt_queue_depth"}]
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "HTTP Request Rate",
+      "gridPos": {"x":0,"y":3,"w":12,"h":6},
+      "targets": [{"expr": "rate(ds2_http_requests_total[1m])", "legendFormat": "{{endpoint_group}} {{status_code}}"}]
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "API Latency (p95)",
+      "gridPos": {"x":12,"y":3,"w":12,"h":6},
+      "targets": [{"expr": "histogram_quantile(0.95, rate(ds2_http_request_duration_seconds_bucket[5m]))", "legendFormat": "p95"}]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "DSP Processing Duration",
+      "gridPos": {"x":0,"y":9,"w":12,"h":6},
+      "targets": [{"expr": "histogram_quantile(0.5, rate(ds2_dsp_processing_duration_seconds_bucket[5m]))", "legendFormat": "median"}]
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "MQTT Messages/s",
+      "gridPos": {"x":12,"y":9,"w":12,"h":6},
+      "targets": [{"expr": "rate(ds2_mqtt_messages_received_total[1m])", "legendFormat": "{{payload_type}}"}]
+    }
+  ]
+}
