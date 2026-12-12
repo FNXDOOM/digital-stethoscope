@@ -114,7 +114,7 @@ export default function OverviewPage() {
             <p className="instrument-eyebrow mb-1 flex items-center gap-2 text-[var(--signal)]">
               <Waves className="h-4 w-4" aria-hidden="true" /> Signal monitor
             </p>
-            <h2 id="recording-heading" className="break-words font-[family-name:var(--display-font)] text-3xl sm:text-4xl">
+            <h2 id="recording-heading" className="break-words text-2xl tracking-tight sm:text-3xl">
               {latestReading?.segment_name ?? "Latest recording"}
             </h2>
             <p className="mt-1 break-words text-xs text-[var(--instrument-muted)]" aria-live="polite">

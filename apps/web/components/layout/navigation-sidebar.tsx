@@ -99,7 +99,7 @@ export function NavigationSidebar({ collapsed = false }: NavSidebarProps) {
           </div>
           {!collapsed && (
             <span className="hidden leading-tight sm:block">
-              <span className="block text-sm font-bold tracking-tight">Digital Stethoscope</span>
+              <span className="brand-type block text-sm tracking-tight">Digital Stethoscope</span>
               <span className="instrument-eyebrow text-muted-foreground">Field workspace</span>
             </span>
           )}

@@ -5,8 +5,8 @@ interface should feel precise, grounded, and calm. Its focal point is a forest
 green instrument panel for the latest recorded signal, with time labels and
 measured data. When the signal is missing, leave the grid empty and say why.
 
-- **Type:** Instrument Serif for page and feature headings; DM Sans for controls
-  and prose; JetBrains Mono for units, IDs, and readouts.
+- **Type:** Outfit SemiBold for headings and branding; Work Sans for navigation,
+  controls and prose; JetBrains Mono for units, IDs, and readouts.
 - **Surfaces:** Ivory canvas and paper panels in light mode; a deep evergreen
   canvas and lighter green-gray panels in dark mode. Use borders for separation.
 - **Color:** Forest or mint for primary actions and traces, amber for the

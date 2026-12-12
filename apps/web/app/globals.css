@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600&family=Work+Sans:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -38,7 +38,7 @@
     --instrument-line: #42665a;
     --signal: #9ae2b9;
     --signal-accent: #ffcd87;
-    --display-font: 'Instrument Serif', Georgia, serif;
+    --display-font: 'Outfit', 'Work Sans', system-ui, sans-serif;
   }
 
   .dark {
@@ -64,11 +64,15 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
-  main h1 {
+  h1, h2, h3, h4, h5, h6, .brand-type {
     font-family: var(--display-font);
-    font-size: clamp(2rem, 4vw, 3.25rem) !important;
-    font-weight: 400 !important;
-    line-height: 1.05 !important;
+    font-weight: 600;
+  }
+  main h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem) !important;
+    letter-spacing: -0.035em;
+    line-height: 1.14 !important;
+    overflow-wrap: anywhere;
   }
   :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
   .font-mono { font-family: 'JetBrains Mono', monospace; }
