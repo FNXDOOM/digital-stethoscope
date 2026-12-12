@@ -74,7 +74,7 @@ apps/web/tests/e2e/results/
 apps/web/tsconfig.tsbuildinfo
 
 # ── Research / Publication Artifacts (keep out of app repo) ───────────────────
-research/
+/research/
 *_REPORT.md
 *_AUDIT.md
 *.tex
