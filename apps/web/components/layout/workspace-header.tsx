@@ -18,12 +18,12 @@ function Breadcrumbs() {
   const pathname = usePathname();
   const parts = pathname.split("/").filter(Boolean);
   return (
-    <nav className="flex items-center gap-1 text-xs text-muted-foreground">
-      <span className="text-foreground font-medium">DS2</span>
+    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1 overflow-hidden text-xs text-muted-foreground">
+      <span className="hidden font-medium text-foreground lg:inline">Workspace</span>
       {parts.map((part, i) => (
-        <span key={i} className="flex items-center gap-1">
-          <ChevronRight className="h-3 w-3" />
-          <span className={i === parts.length - 1 ? "text-foreground capitalize" : "capitalize"}>
+        <span key={part + i} className={i === parts.length - 1 ? "flex min-w-0 items-center gap-1" : "hidden items-center gap-1 lg:flex"}>
+          <ChevronRight className="hidden h-3 w-3 shrink-0 lg:block" />
+          <span className={i === parts.length - 1 ? "truncate font-semibold capitalize text-foreground" : "capitalize"}>
             {part.replace(/-/g, " ")}
           </span>
         </span>
@@ -32,7 +32,7 @@ function Breadcrumbs() {
   );
 }
 
-export function WorkspaceHeader() {
+export function WorkspaceHeader({ navigationToggle }: { navigationToggle: React.ReactNode }) {
   const { theme, setTheme } = useTheme();
   const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -86,14 +86,17 @@ export function WorkspaceHeader() {
   };
 
   return (
-    <header className="flex h-14 items-center justify-between border-b border-border bg-background/80 backdrop-blur-sm px-4 gap-4">
-      <Breadcrumbs />
-      <div className="flex items-center gap-2">
-        <DataSourceIndicator />
+    <header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b bg-card px-3 sm:gap-4 sm:px-6 lg:px-9">
+      <div className="flex min-w-0 items-center gap-3">
+        {navigationToggle}
+        <Breadcrumbs />
+      </div>
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="hidden md:block"><DataSourceIndicator /></div>
         <Button
           variant="ghost"
           size="sm"
-          className="h-8 gap-1.5 text-xs text-muted-foreground"
+          className="h-9 gap-1.5 px-2 text-xs text-muted-foreground"
           aria-label="Search (Ctrl+K)"
           onClick={() => setSearchOpen(true)}
         >
@@ -115,10 +118,10 @@ export function WorkspaceHeader() {
               )}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-80 p-3">
+          <DropdownMenuContent align="end" className="w-80 max-w-[calc(100vw-1rem)] p-3">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold">Active Alerts ({unackAlerts.length})</span>
-              <Link href="/incidents" className="text-[11px] text-[#22D3EE] hover:underline">
+              <Link href="/incidents" className="text-[11px] text-primary hover:underline">
                 View incidents
               </Link>
             </div>
@@ -163,7 +166,8 @@ export function WorkspaceHeader() {
           aria-label="Toggle theme"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         >
-          {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          <Sun className="hidden h-4 w-4 dark:block" />
+          <Moon className="h-4 w-4 dark:hidden" />
         </Button>
       </div>
 

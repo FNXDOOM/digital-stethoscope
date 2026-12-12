@@ -30,7 +30,7 @@ export default function SettingsPage() {
     <div className="space-y-5 max-w-2xl">
       <div>
         <div className="flex items-center gap-2 mb-1">
-          <Settings className="h-4 w-4 text-[#22D3EE]" />
+            <Settings className="h-4 w-4 text-primary" />
           <h1 className="text-lg font-semibold">Platform Settings</h1>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -41,7 +41,7 @@ export default function SettingsPage() {
       <Card className="bg-card border-border">
         <CardHeader className="pb-2">
           <CardTitle className="text-xs flex items-center gap-1.5">
-            <Radio className="h-3.5 w-3.5 text-[#22D3EE]" /> Operational Telemetry Mode
+            <Radio className="h-3.5 w-3.5 text-primary" /> Operational Telemetry Mode
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
@@ -49,16 +49,17 @@ export default function SettingsPage() {
             <button
               key={m.value}
               onClick={() => setMode(m.value)}
+              aria-pressed={mode === m.value}
               className={`w-full text-left rounded-lg border p-4 transition-colors ${
                 mode === m.value
-                  ? "border-[#22D3EE] bg-[#22D3EE]/5"
-                  : "border-border bg-[#080D17] hover:border-[#243247]"
+                  ? "border-primary bg-accent"
+                  : "border-border bg-card hover:bg-secondary"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
                 <span className="text-sm font-medium text-foreground">{m.label}</span>
                 {mode === m.value && (
-                  <span className="text-[10px] font-semibold text-[#22D3EE] uppercase">Active</span>
+                  <span className="instrument-eyebrow text-primary">Active</span>
                 )}
               </div>
               <p className="text-xs text-muted-foreground">{m.desc}</p>

@@ -39,11 +39,12 @@ export default function SignUpPage() {
   return (
     <div className="w-full max-w-sm space-y-6">
       <div>
-        <h2 className="text-xl font-semibold text-white">Create account</h2>
-        <p className="text-sm text-[#94A3B8] mt-1">Register as a platform operator or researcher</p>
+        <p className="instrument-eyebrow mb-2 text-primary">Operator access</p>
+        <h1>Create account</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Register as a platform operator or researcher.</p>
       </div>
       {error && (
-        <div className="rounded border border-[#EF4444]/40 bg-[#EF4444]/10 px-3 py-2 text-xs text-[#EF4444] flex items-center gap-2">
+        <div role="alert" className="flex items-center gap-2 rounded border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
           <AlertCircle className="h-3.5 w-3.5 shrink-0" />
           <span>{error}</span>
         </div>
@@ -51,43 +52,43 @@ export default function SignUpPage() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2">
-            <label className="text-xs font-medium text-[#94A3B8]">First name</label>
+            <label htmlFor="first-name" className="text-sm font-medium">First name</label>
             <Input
               placeholder="Ada" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-              className="bg-[#101827] border-[#243247] text-white placeholder:text-[#64748B]"
+                id="first-name" autoComplete="given-name" className="bg-card"
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-medium text-[#94A3B8]">Last name</label>
+            <label htmlFor="last-name" className="text-sm font-medium">Last name</label>
             <Input
               placeholder="Lovelace" value={lastName} onChange={(e) => setLastName(e.target.value)}
-              className="bg-[#101827] border-[#243247] text-white placeholder:text-[#64748B]"
+                id="last-name" autoComplete="family-name" className="bg-card"
             />
           </div>
         </div>
         <div className="space-y-2">
-          <label className="text-xs font-medium text-[#94A3B8]">Email</label>
+          <label htmlFor="email" className="text-sm font-medium">Email</label>
           <Input
             type="email" placeholder="operator@watergrid.org" required
             value={email} onChange={(e) => setEmail(e.target.value)}
-            className="bg-[#101827] border-[#243247] text-white placeholder:text-[#64748B]"
+            id="email" autoComplete="email" className="bg-card"
           />
         </div>
         <div className="space-y-2">
-          <label className="text-xs font-medium text-[#94A3B8]">Password</label>
+          <label htmlFor="password" className="text-sm font-medium">Password</label>
           <Input
             type="password" placeholder="Minimum 6 characters" required minLength={6}
             value={password} onChange={(e) => setPassword(e.target.value)}
-            className="bg-[#101827] border-[#243247] text-white placeholder:text-[#64748B]"
+            id="password" autoComplete="new-password" className="bg-card"
           />
         </div>
         <Button type="submit" className="w-full" disabled={loading}>
           {loading ? <><Loader2 className="h-4 w-4 animate-spin mr-1" /> Creating account…</> : "Create account"}
         </Button>
       </form>
-      <p className="text-xs text-center text-[#64748B]">
+      <p className="text-center text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/sign-in" className="text-[#22D3EE] hover:underline">Sign in</Link>
+        <Link href="/sign-in" className="text-primary hover:underline">Sign in</Link>
       </p>
     </div>
   );

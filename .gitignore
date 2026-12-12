@@ -110,6 +110,7 @@ SYSTEMATIC_LITERATURE_COMPARISON.csv
 UNRESOLVED_REVIEWER_REQUIREMENTS.md
 VERIFIED_*
 design.md
+!/DESIGN.md
 requirements.md
 tasks.md
 .kiro/

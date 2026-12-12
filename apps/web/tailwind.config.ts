@@ -17,7 +17,7 @@ const config: Config = {
         sidebar: "#0C1220",
         "card-surface": "#101827",
         "elevated-surface": "#172235",
-        border: "#243247",
+        border: "hsl(var(--border))",
         "primary-text": "#F1F5F9",
         "secondary-text": "#94A3B8",
         "muted-text": "#64748B",
@@ -48,7 +48,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["DM Sans", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
       spacing: { px: "1px" },

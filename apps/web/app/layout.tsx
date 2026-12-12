@@ -15,10 +15,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head />
       <body>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <QueryProvider>
             {children}
-            <Toaster position="bottom-right" richColors theme="dark" />
+            <Toaster position="bottom-right" richColors />
           </QueryProvider>
         </ThemeProvider>
       </body>

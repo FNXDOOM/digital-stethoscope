@@ -87,39 +87,39 @@ function SegmentNode({ data, selected }: NodeProps) {
   const sev = (seg?.severity_level ?? "normal").toLowerCase();
   const score = seg?.severity_score ?? 0;
   const borderClass =
-    sev === "critical" ? "border-[#EF4444] shadow-[0_0_16px_rgba(239,68,68,0.35)]" :
-    sev === "high"     ? "border-[#F97316] shadow-[0_0_12px_rgba(249,115,22,0.25)]" :
+    sev === "critical" ? "border-destructive" :
+    sev === "high"     ? "border-[#F97316]" :
     sev === "medium"   ? "border-[#F59E0B]" :
-    selected           ? "border-[#22D3EE]" : "border-[#243247]";
+    selected           ? "border-primary" : "border-border";
 
   return (
-    <div className={`rounded-lg border-2 bg-[#101827] px-3.5 py-2.5 min-w-[210px] transition-all ${borderClass}`}>
-      <Handle type="target" position={Position.Left} className="!bg-[#22D3EE]" />
+    <div className={`min-w-[210px] rounded-lg border-2 bg-card px-3.5 py-2.5 transition-colors ${borderClass}`}>
+      <Handle type="target" position={Position.Left} className="!bg-primary" />
       <div className="flex items-center justify-between gap-2 mb-1">
-        <span className="text-xs font-semibold text-white truncate max-w-[130px]">
+        <span className="max-w-[130px] truncate text-xs font-semibold text-foreground">
           {seg?.name ?? String(data.label ?? "Segment")}
         </span>
         <SeverityBadge level={sev} />
       </div>
-      <div className="text-[10px] text-slate-400 flex items-center justify-between gap-2 mb-1.5">
+      <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] text-muted-foreground">
         <span className="capitalize">{(seg?.material ?? data.material ?? "—").replace(/_/g, " ")}</span>
         <span className="font-mono">
           {seg?.diameter_mm ? `${seg.diameter_mm}mm` : ""}{seg?.length_m ? ` · ${seg.length_m}m` : ""}
         </span>
       </div>
       <SeverityScoreBar score={score} level={sev} className="mb-1.5" />
-      <div className="flex items-center justify-between text-[10px] text-slate-400 border-t border-[#1E293B] pt-1">
+      <div className="flex items-center justify-between border-t pt-1 text-[10px] text-muted-foreground">
         <span className="flex items-center gap-1">
-          <Cpu className="h-3 w-3 text-[#22D3EE]" />
+          <Cpu className="h-3 w-3 text-primary" />
           {seg?.devices?.length ?? 0} sensor{(seg?.devices?.length ?? 0) === 1 ? "" : "s"}
         </span>
         {(seg?.open_incidents ?? 0) > 0 && (
-          <span className="flex items-center gap-1 text-[#EF4444] font-semibold">
+          <span className="flex items-center gap-1 font-semibold text-destructive">
             <AlertTriangle className="h-3 w-3" /> {seg?.open_incidents} open
           </span>
         )}
       </div>
-      <Handle type="source" position={Position.Right} className="!bg-[#22D3EE]" />
+      <Handle type="source" position={Position.Right} className="!bg-primary" />
     </div>
   );
 }
@@ -384,19 +384,19 @@ export default function PipelineNetworkPage() {
           </div>
 
           {/* ReactFlow Canvas */}
-          <Card className="bg-[#080D17] border-border overflow-hidden">
-            <CardHeader className="py-2.5 px-4 border-b border-border flex flex-row items-center justify-between">
+          <Card className="overflow-hidden bg-card">
+            <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
               <CardTitle className="text-xs text-muted-foreground">
                 Topology Canvas — Drag nodes to arrange · Click any segment node to inspect live readings
               </CardTitle>
-              <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-3 text-[10px] text-muted-foreground">
                 <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#10B981]" /> Normal</span>
                 <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#F59E0B]" /> Medium</span>
                 <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#F97316]" /> High</span>
                 <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#EF4444]" /> Critical</span>
               </div>
             </CardHeader>
-            <div className="h-[420px] w-full">
+            <div className="signal-instrument h-[420px] w-full">
               <ReactFlow
                 nodes={nodes}
                 edges={edges}
@@ -409,7 +409,7 @@ export default function PipelineNetworkPage() {
                 }}
                 fitView
               >
-                <Background color="#1E293B" gap={20} />
+                <Background color="#42665a" gap={20} />
                 <Controls />
                 <MiniMap
                   nodeColor={(n) => {
@@ -418,9 +418,9 @@ export default function PipelineNetworkPage() {
                     if (s === "critical") return "#EF4444";
                     if (s === "high") return "#F97316";
                     if (s === "medium") return "#F59E0B";
-                    return "#22D3EE";
+                    return "#9ae2b9";
                   }}
-                  style={{ backgroundColor: "#0F172A" }}
+                  style={{ backgroundColor: "#133b31" }}
                 />
               </ReactFlow>
             </div>

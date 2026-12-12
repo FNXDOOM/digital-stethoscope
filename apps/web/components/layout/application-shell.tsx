@@ -11,23 +11,25 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
   useLiveStream();
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-background">
+    <div className="flex h-dvh w-full overflow-hidden bg-background">
       <NavigationSidebar collapsed={collapsed} />
 
       <div className="flex flex-1 flex-col min-w-0">
-        <WorkspaceHeader />
-        <div className="relative flex-1 overflow-auto">
-          {/* Collapse toggle */}
+        <WorkspaceHeader navigationToggle={
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
-            className="absolute left-2 top-2 z-10 h-7 w-7 text-muted-foreground opacity-50 hover:opacity-100"
             onClick={() => setCollapsed((c) => !c)}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-controls="workspace-navigation"
+            aria-expanded={!collapsed}
+            className="hidden shrink-0 sm:inline-flex"
           >
-            {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+            {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
           </Button>
-          <main className="h-full px-6 pt-10 pb-6">
+        } />
+        <div className="relative flex-1 overflow-auto">
+          <main className="h-full px-3 pb-8 pt-6 sm:px-6 lg:px-9 lg:pt-8">
             {children}
           </main>
         </div>

@@ -67,10 +67,16 @@ export function NavigationSidebar({ collapsed = false }: NavSidebarProps) {
   const { data: metrics } = useSystemMetrics();
 
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    Operations: true, "AI Intelligence": true, Research: false, Administration: false,
+    Operations: true, "AI Intelligence": true,
   });
 
-  const toggle = (label: string) => setOpenGroups((p) => ({ ...p, [label]: !p[label] }));
+  const activeGroup = navGroups.find((group) =>
+    group.items.some(({ href }) => pathname === href || pathname.startsWith(href + "/"))
+  )?.label;
+  const toggle = (label: string) => setOpenGroups((p) => ({
+    ...p,
+    [label]: !(p[label] ?? label === activeGroup),
+  }));
 
   const openIncidents = metrics?.incidents?.open ?? 0;
 
@@ -82,56 +88,63 @@ export function NavigationSidebar({ collapsed = false }: NavSidebarProps) {
 
   return (
     <TooltipProvider delayDuration={0}>
-      <aside className={cn(
-        "flex flex-col border-r border-border bg-[#0C1220] transition-all duration-200",
-        collapsed ? "w-14" : "w-56"
+      <aside id="workspace-navigation" aria-label="Workspace navigation" className={cn(
+        "flex w-12 shrink-0 flex-col border-r bg-card",
+        collapsed ? "sm:w-16" : "sm:w-60"
       )}>
         {/* Logo */}
-        <div className={cn("flex h-14 items-center border-b border-border px-4 gap-2.5")}>
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#22D3EE]/20 border border-[#22D3EE]/30">
-            <Waves className="h-4 w-4 text-[#22D3EE]" />
+        <Link href="/overview" aria-label="Digital Stethoscope overview" className="flex h-16 shrink-0 items-center gap-2.5 border-b px-2 sm:px-3.5">
+          <div className="signal-mark flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9">
+            <Waves className="h-[18px] w-[18px]" />
           </div>
           {!collapsed && (
-            <span className="font-semibold text-sm text-foreground whitespace-nowrap">
-              Digital Stethoscope
+            <span className="hidden leading-tight sm:block">
+              <span className="block text-sm font-bold tracking-tight">Digital Stethoscope</span>
+              <span className="instrument-eyebrow text-muted-foreground">Field workspace</span>
             </span>
           )}
-        </div>
+        </Link>
 
         <ScrollArea className="flex-1 py-3">
-          {navGroups.map((group) => (
-            <div key={group.label} className="mb-1">
+          {navGroups.map((group) => {
+            const expanded = openGroups[group.label] ?? group.label === activeGroup;
+            return (
+            <div key={group.label} className="mb-3">
               {!collapsed && (
                 <button
                   onClick={() => toggle(group.label)}
-                  className="flex w-full items-center justify-between px-4 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
+                  aria-expanded={expanded}
+                  className="instrument-eyebrow hidden min-h-7 w-full items-center justify-between px-4 text-muted-foreground transition-colors hover:text-foreground sm:flex"
                 >
                   {group.label}
-                  <ChevronDown className={cn("h-3 w-3 transition-transform", openGroups[group.label] && "rotate-180")} />
+                  <ChevronDown className={cn("h-3 w-3 transition-transform", expanded && "rotate-180")} />
                 </button>
               )}
 
-              {(collapsed || openGroups[group.label]) && (
-                <ul className="space-y-0.5 px-2">
+                <ul className={cn("space-y-0.5 px-1 sm:px-2",
+                   !collapsed && !expanded && "sm:hidden")}>
                   {group.items.map(({ href, label, icon: Icon }) => {
                     const active = pathname === href || pathname.startsWith(href + "/");
                     const badgeCount = href === "/incidents" && openIncidents > 0 ? openIncidents : 0;
                     const content = (
                       <Link
                         href={href}
+                        aria-label={label}
+                        aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-xs font-medium transition-colors",
+                          "flex min-h-9 items-center justify-center gap-2 rounded-md px-2 text-[13px] font-medium transition-colors",
+                          !collapsed && "sm:justify-between sm:px-3",
                           active
-                            ? "bg-[#22D3EE]/10 text-[#22D3EE]"
+                            ? "bg-accent font-semibold text-primary"
                             : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                         )}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
                           <Icon className="h-4 w-4 shrink-0" />
-                          {!collapsed && <span className="truncate">{label}</span>}
+                          {!collapsed && <span className="hidden truncate sm:inline">{label}</span>}
                         </span>
                         {!collapsed && badgeCount > 0 && (
-                          <span className="ml-auto rounded-full bg-[#EF4444]/20 px-1.5 py-0.5 text-[10px] font-mono text-[#EF4444]">
+                          <span className="ml-auto hidden rounded-full bg-destructive/10 px-1.5 py-0.5 font-mono text-[10px] text-destructive sm:inline">
                             {badgeCount}
                           </span>
                         )}
@@ -150,13 +163,13 @@ export function NavigationSidebar({ collapsed = false }: NavSidebarProps) {
                     );
                   })}
                 </ul>
-              )}
             </div>
-          ))}
+            );
+          })}
         </ScrollArea>
 
         {/* User */}
-        <div className={cn("flex items-center gap-2 border-t border-border p-3")}>
+        <div className="hidden items-center gap-2 border-t p-3 sm:flex">
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-foreground uppercase">
             {user?.display_name?.[0] ?? user?.email?.[0] ?? "OP"}
           </div>
@@ -172,6 +185,7 @@ export function NavigationSidebar({ collapsed = false }: NavSidebarProps) {
                 <button
                   onClick={handleSignOut}
                   title="Sign out"
+                  aria-label="Sign out"
                   className="text-muted-foreground hover:text-foreground p-1 rounded"
                 >
                   <LogOut className="h-3.5 w-3.5" />
@@ -186,7 +200,8 @@ export function NavigationSidebar({ collapsed = false }: NavSidebarProps) {
                 <Link
                   href="/sign-in"
                   title="Sign in for operator actions"
-                  className="text-[#22D3EE] hover:opacity-80 p-1 rounded flex items-center gap-1 text-[10px] font-medium"
+                  aria-label="Sign in"
+                  className="flex min-h-7 items-center rounded p-1 text-primary hover:bg-accent"
                 >
                   <LogIn className="h-3.5 w-3.5" />
                 </Link>
@@ -194,6 +209,15 @@ export function NavigationSidebar({ collapsed = false }: NavSidebarProps) {
             )
           )}
         </div>
+        {user ? (
+          <button onClick={handleSignOut} aria-label="Sign out" className="grid h-12 shrink-0 place-items-center border-t text-primary sm:hidden">
+            <LogOut className="h-4 w-4" />
+          </button>
+        ) : (
+          <Link href="/sign-in" aria-label="Sign in" className="grid h-12 shrink-0 place-items-center border-t text-primary sm:hidden">
+            <LogIn className="h-4 w-4" />
+          </Link>
+        )}
       </aside>
     </TooltipProvider>
   );

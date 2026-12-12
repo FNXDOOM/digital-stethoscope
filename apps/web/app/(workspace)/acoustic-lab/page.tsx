@@ -22,17 +22,18 @@ function WaveformChart({ times, samples, label }: { times: number[]; samples: nu
     backgroundColor: "transparent",
     grid: { top: 24, bottom: 32, left: 48, right: 12 },
     xAxis: { type: "category" as const, data: times.map(t => t.toFixed(3)), name: "Time (s)",
-      axisLabel: { color: "#64748B", fontSize: 10 }, nameTextStyle: { color: "#64748B", fontSize: 10 } },
+      axisLabel: { color: "#aac5b8", fontSize: 10 }, nameTextStyle: { color: "#aac5b8", fontSize: 10 } },
     yAxis: { type: "value" as const, name: "Amplitude",
-      axisLabel: { color: "#64748B", fontSize: 10 }, nameTextStyle: { color: "#64748B", fontSize: 10 } },
-    series: [{ type: "line" as const, data: samples, lineStyle: { color: "#22D3EE", width: 1 },
+      axisLabel: { color: "#aac5b8", fontSize: 10 }, nameTextStyle: { color: "#aac5b8", fontSize: 10 },
+      splitLine: { lineStyle: { color: "#42665a" } } },
+    series: [{ type: "line" as const, data: samples, lineStyle: { color: "#9ae2b9", width: 1 },
       symbol: "none", sampling: "lttb" }],
-    tooltip: { trigger: "axis" as const, backgroundColor: "#172235", borderColor: "#243247",
-      textStyle: { color: "#F1F5F9", fontSize: 10 } },
+    tooltip: { trigger: "axis" as const, backgroundColor: "#133b31", borderColor: "#42665a",
+      textStyle: { color: "#eaf6ed", fontSize: 12 } },
   };
   return (
-    <div>
-      <p className="text-xs text-muted-foreground mb-2">{label}</p>
+    <div className="signal-instrument rounded-lg px-4 pb-2 pt-4">
+      <p className="instrument-eyebrow mb-2 text-[var(--signal)]">{label}</p>
       <ReactECharts option={opt} style={{ height: 180 }} opts={{ renderer: "svg" }} />
     </div>
   );
@@ -43,17 +44,18 @@ function SpectrumChart({ freqs, mags, label }: { freqs: number[]; mags: number[]
     backgroundColor: "transparent",
     grid: { top: 24, bottom: 32, left: 56, right: 12 },
     xAxis: { type: "category" as const, data: freqs.map(f => f.toFixed(0)), name: "Frequency (Hz)",
-      axisLabel: { color: "#64748B", fontSize: 10 }, nameTextStyle: { color: "#64748B", fontSize: 10 } },
+      axisLabel: { color: "#aac5b8", fontSize: 10 }, nameTextStyle: { color: "#aac5b8", fontSize: 10 } },
     yAxis: { type: "value" as const, name: label.includes("PSD") ? "Power/Hz" : "Magnitude",
-      axisLabel: { color: "#64748B", fontSize: 10 }, nameTextStyle: { color: "#64748B", fontSize: 10 } },
-    series: [{ type: "line" as const, data: mags, lineStyle: { color: "#8B5CF6", width: 1.5 },
-      symbol: "none", areaStyle: { color: "rgba(139,92,246,0.08)" } }],
-    tooltip: { trigger: "axis" as const, backgroundColor: "#172235", borderColor: "#243247",
-      textStyle: { color: "#F1F5F9", fontSize: 10 } },
+      axisLabel: { color: "#aac5b8", fontSize: 10 }, nameTextStyle: { color: "#aac5b8", fontSize: 10 },
+      splitLine: { lineStyle: { color: "#42665a" } } },
+    series: [{ type: "line" as const, data: mags, lineStyle: { color: "#ffcd87", width: 1.5 },
+      symbol: "none", areaStyle: { color: "rgba(255,205,135,0.12)" } }],
+    tooltip: { trigger: "axis" as const, backgroundColor: "#133b31", borderColor: "#42665a",
+      textStyle: { color: "#eaf6ed", fontSize: 12 } },
   };
   return (
-    <div>
-      <p className="text-xs text-muted-foreground mb-2">{label}</p>
+    <div className="signal-instrument rounded-lg px-4 pb-2 pt-4">
+      <p className="instrument-eyebrow mb-2 text-[var(--signal-accent)]">{label}</p>
       <ReactECharts option={opt} style={{ height: 180 }} opts={{ renderer: "svg" }} />
     </div>
   );
@@ -148,16 +150,16 @@ export default function AcousticLabPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="signal-enter mx-auto max-w-[92rem] space-y-6 pb-8">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Waves className="h-4 w-4 text-[#22D3EE]" />
-            <h1 className="text-lg font-semibold">Live Acoustic Laboratory</h1>
-            {recordingId && <Badge variant="healthy" className="text-[10px] font-mono">{recordingId}</Badge>}
+          <p className="instrument-eyebrow mb-2 flex items-center gap-2 text-primary"><Waves className="h-4 w-4" /> Signal analysis</p>
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <h1>Acoustic Lab</h1>
+            {recordingId && <Badge variant="outline" className="break-all text-[10px] font-mono">{recordingId}</Badge>}
           </div>
-          <p className="text-xs text-muted-foreground">
-            Upload a WAV/FLAC recording for end-to-end DSP, 78-feature extraction, multi-model inference, severity scoring, and DB persistence
+          <p className="text-sm text-muted-foreground">
+            Inspect a recording&apos;s waveform, frequency spectrum and leak severity.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -166,18 +168,16 @@ export default function AcousticLabPage() {
               <Download className="h-3.5 w-3.5 mr-1" /> Export CSV
             </Button>
           )}
-          <Link href="/readings">
-            <Button variant="outline" size="sm">Readings Monitor</Button>
-          </Link>
+          <Button variant="outline" size="sm" asChild><Link href="/readings">Readings Monitor</Link></Button>
         </div>
       </div>
 
       {/* Optional Topology Binding */}
       <div className="flex flex-wrap items-center gap-3 text-xs">
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground">Attach to sensor:</span>
+          <label htmlFor="lab-sensor" className="text-muted-foreground">Attach to sensor:</label>
           <Select value={selectedDevice} onValueChange={setSelectedDevice}>
-            <SelectTrigger className="w-44 h-7 text-xs bg-secondary border-border">
+            <SelectTrigger id="lab-sensor" className="h-8 w-40 bg-card text-xs">
               <SelectValue placeholder="Direct upload" />
             </SelectTrigger>
             <SelectContent>
@@ -191,9 +191,9 @@ export default function AcousticLabPage() {
           </Select>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground">Pipeline segment:</span>
+          <label htmlFor="lab-segment" className="text-muted-foreground">Pipeline segment:</label>
           <Select value={selectedSegment} onValueChange={setSelectedSegment}>
-            <SelectTrigger className="w-48 h-7 text-xs bg-secondary border-border">
+            <SelectTrigger id="lab-segment" className="h-8 w-40 bg-card text-xs">
               <SelectValue placeholder="No segment" />
             </SelectTrigger>
             <SelectContent>
@@ -213,10 +213,9 @@ export default function AcousticLabPage() {
         onDragOver={e => { e.preventDefault(); setIsDragOver(true); }}
         onDragLeave={() => setIsDragOver(false)}
         onDrop={handleDrop}
-        onClick={() => !uploading && fileInputRef.current?.click()}
-        className={`rounded-lg border-2 border-dashed transition-colors cursor-pointer p-8 text-center
-          ${isDragOver ? "border-[#22D3EE] bg-[#22D3EE]/5" : "border-border hover:border-[#22D3EE]/40"}
-          ${uploading || analyze.isPending ? "opacity-50 pointer-events-none" : ""}`}
+        className={`rounded-lg border border-dashed p-6 text-center transition-colors sm:p-10
+          ${isDragOver ? "border-primary bg-accent" : "border-primary/40 bg-card"}
+          ${uploading || analyze.isPending ? "pointer-events-none opacity-60" : ""}`}
       >
         <input
           ref={fileInputRef}
@@ -225,11 +224,14 @@ export default function AcousticLabPage() {
           className="hidden"
           onChange={handleInputChange}
         />
-        <Upload className="h-6 w-6 mx-auto mb-2 text-muted-foreground" />
-        <p className="text-sm text-foreground">
-          {uploading ? "Uploading…" : analyze.isPending ? "Running DSP, ML inference & severity scoring…" : isDragOver ? "Drop the file here" : "Drop a WAV or FLAC file, or click to select"}
+        <Upload className="mx-auto mb-3 h-6 w-6 text-primary" aria-hidden="true" />
+        <p className="font-medium text-foreground" role="status">
+          {uploading ? "Uploading…" : analyze.isPending ? "Analyzing recording…" : isDragOver ? "Drop the file here" : "Drop a WAV or FLAC recording"}
         </p>
-        <p className="text-xs text-muted-foreground mt-1">Max 50 MB · mono or stereo · automatically persists reading & triggers alerts</p>
+        <p className="mt-1 text-xs text-muted-foreground">Max 50 MB · mono or stereo</p>
+        <Button className="mt-4" disabled={uploading || analyze.isPending} onClick={() => fileInputRef.current?.click()}>
+          Choose audio file
+        </Button>
       </div>
 
       {uploadError && (
@@ -241,11 +243,11 @@ export default function AcousticLabPage() {
       {/* Severity + Multi-Model Consensus + Quality */}
       {analysis && (
         <div className="grid gap-4 lg:grid-cols-3">
-          <Card className="bg-card border-[#22D3EE]/30">
+          <Card className="border-primary/30 bg-card">
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <ShieldAlert className="h-3.5 w-3.5 text-[#22D3EE]" /> Acoustic Severity Assessment
+                  <ShieldAlert className="h-3.5 w-3.5 text-primary" /> Acoustic Severity Assessment
                 </CardTitle>
                 <SeverityBadge level={analysis.severity.severity_level} score={analysis.severity.severity_score} />
               </div>
@@ -267,7 +269,7 @@ export default function AcousticLabPage() {
           <Card className="bg-card border-border">
             <CardHeader className="pb-2">
               <CardTitle className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <FlaskConical className="h-3.5 w-3.5 text-[#22D3EE]" /> Multi-Model Consensus
+                 <FlaskConical className="h-3.5 w-3.5 text-primary" /> Multi-Model Consensus
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-xs">
@@ -384,7 +386,7 @@ export default function AcousticLabPage() {
                   {features.data.feature_names.map((name: string, i: number) => (
                     <div key={name} className="flex items-center justify-between gap-2">
                       <span className="text-muted-foreground font-mono text-[10px] truncate">{name}</span>
-                      <span className="font-mono text-[#22D3EE] text-[10px] shrink-0">
+                       <span className="font-mono text-primary text-[10px] shrink-0">
                         {(features.data!.feature_vector[i] as number).toFixed(4)}
                       </span>
                     </div>
@@ -414,7 +416,7 @@ export default function AcousticLabPage() {
                   <tbody className="divide-y divide-border">
                     {(acoustic.data.results as Array<Record<string, unknown>>).map((r, i) => (
                       <tr key={i} className="hover:bg-secondary/30">
-                        <td className="py-1.5 font-mono text-[#22D3EE]">{typeof r.score === "number" ? r.score.toFixed(4) : "—"}</td>
+                         <td className="py-1.5 font-mono text-primary">{typeof r.score === "number" ? r.score.toFixed(4) : "—"}</td>
                         <td className="py-1.5 font-mono text-[11px]">{String(r.recording_id ?? "—")}</td>
                         <td className="py-1.5 text-muted-foreground">{String(r.dataset ?? "—")}</td>
                         <td className="py-1.5">
